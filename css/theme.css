@@ -1,0 +1,311 @@
+/* Polices locales */
+@font-face {
+  font-family: "Archivo Black";
+  src: url("../assets/fonts/ArchivoBlack-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("../assets/fonts/Tajawal-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("../assets/fonts/Tajawal-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("../assets/fonts/Tajawal-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("../assets/fonts/Tajawal-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Themes sombre (defaut) et clair via variables CSS */
+:root,
+[data-theme="dark"] {
+  --bg: #0a0d08;
+  --bg-alt: #0f140c;
+  --surface: #12170f;
+  --surface-2: #192015;
+  --surface-3: #222b1c;
+  --text: #f5f8f2;
+  --text-soft: #c9d2c2;
+  --muted: #8a9681;
+  --accent: #a3e635;
+  --accent-strong: #bef264;
+  --accent-soft: rgba(163, 230, 53, 0.16);
+  --border: rgba(255, 255, 255, 0.11);
+  --danger: #ef4444;
+  --warn: #f59e0b;
+  --ok: #22c55e;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --glass: rgba(10, 13, 8, 0.84);
+  --stripe: rgba(163, 230, 53, 0.04);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f4f6f0;
+  --bg-alt: #ebefe5;
+  --surface: #ffffff;
+  --surface-2: #f1f4ec;
+  --surface-3: #e3e9da;
+  --text: #10140d;
+  --text-soft: #374031;
+  --muted: #64705c;
+  --accent: #84cc16;
+  --accent-strong: #65a30d;
+  --accent-soft: rgba(132, 204, 22, 0.18);
+  --border: rgba(16, 20, 13, 0.12);
+  --danger: #dc2626;
+  --warn: #d97706;
+  --ok: #16a34a;
+  --shadow: 0 18px 40px rgba(16, 20, 13, 0.1);
+  --glass: rgba(255, 255, 255, 0.88);
+  --stripe: rgba(16, 20, 13, 0.035);
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Tajawal", system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 28px,
+      var(--stripe) 28px,
+      var(--stripe) 29px
+    );
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Archivo Black", "Tajawal", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+[dir="rtl"] .font-display {
+  font-family: "Tajawal", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+/* Header effet verre */
+.pg-glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Lueur neon au survol */
+.pg-glow:hover,
+.pg-glow:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 10px 34px rgba(163, 230, 53, 0.22);
+}
+
+.pg-mascot-glow {
+  filter: drop-shadow(0 0 38px rgba(163, 230, 53, 0.32));
+}
+
+.pg-mascot-blend {
+  mix-blend-mode: lighten;
+}
+
+[data-theme="light"] .pg-mascot-blend {
+  mix-blend-mode: normal;
+}
+
+[data-theme="light"] .pg-hero-mascot-wrap {
+  background: #0a0d08;
+  border-radius: 2rem;
+  padding: 1.25rem;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 42px rgba(132, 204, 22, 0.35), 0 24px 50px rgba(0, 0, 0, 0.28);
+}
+
+/* Separateurs inclines style salle de sport */
+.pg-slant-top {
+  clip-path: polygon(0 28px, 100% 0, 100% 100%, 0 100%);
+}
+
+.pg-slant-both {
+  clip-path: polygon(0 24px, 100% 0, 100% calc(100% - 24px), 0 100%);
+}
+
+/* Ruban defilant (marquee) */
+@keyframes pg-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.pg-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: pg-marquee 26s linear infinite;
+}
+
+[dir="rtl"] .pg-marquee-track {
+  animation-direction: reverse;
+}
+
+.pg-marquee-wrap:hover .pg-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Effet pulse bouton ajouter au panier */
+@keyframes pg-pump {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.65); }
+  50% { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(163, 230, 53, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(163, 230, 53, 0); }
+}
+
+.pg-pump-active {
+  animation: pg-pump 0.45s ease;
+}
+
+/* Skeleton de chargement */
+@keyframes pg-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.pg-skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: pg-shimmer 1.3s ease-in-out infinite;
+}
+
+/* Apparition douce des sections */
+.pg-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.pg-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tilt leger sur les cartes produits */
+.pg-tilt {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pg-tilt:hover {
+  transform: translateY(-4px) rotateX(1.5deg) rotateY(-1.5deg);
+}
+
+/* Tiroir panier */
+.pg-drawer-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.pg-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pg-drawer-panel {
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[dir="rtl"] .pg-drawer-panel {
+  transform: translateX(-100%);
+}
+
+.pg-drawer-panel.is-open {
+  transform: translateX(0);
+}
+
+/* Toast notifications */
+@keyframes pg-toast-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pg-toast {
+  animation: pg-toast-in 0.26s ease;
+}
+
+/* Image volante vers le panier */
+.pg-fly-img {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 12px;
+  border: 2px solid var(--accent);
+  object-fit: cover;
+  box-shadow: 0 8px 24px rgba(163, 230, 53, 0.45);
+  transition: transform 0.65s cubic-bezier(0.22, 0.88, 0.32, 1), opacity 0.65s ease;
+}
+
+/* Zone cachee PDF facture (couleurs hex strictes pour html2canvas) */
+#pdf-stage {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 794px;
+  background: #ffffff;
+  color: #11160e;
+  font-family: "Tajawal", Arial, sans-serif;
+  pointer-events: none;
+}
+
+/* Accessibilite: reduction des animations */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pg-marquee-track, .pg-skeleton, .pg-pump-active, .pg-toast { animation: none; }
+  .pg-reveal { opacity: 1; transform: none; transition: none; }
+  .pg-tilt:hover { transform: none; }
+  .pg-drawer-panel, .pg-drawer-backdrop { transition: none; }
+}
+
+/* Impression propre */
+@media print {
+  header, footer, nav, #cart-drawer, #toast-root, #wa-float, #mobile-bottom-nav, #offline-banner, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
+
+/* Scrollbar fine */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }

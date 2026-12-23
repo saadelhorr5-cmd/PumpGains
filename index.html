@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <meta name="description" content="PumpGains Maroc — Complements de musculation, materiel de force, accessoires et vetements de sport. Livraison partout au Maroc.">
+  <title>PumpGains — كول باش تولي غوووووول</title>
+  <link rel="icon" type="image/png" href="assets/brand/pumpgains-favicon.png">
+  <link rel="stylesheet" href="css/theme.css">
+  <script src="libs/tailwind.js"></script>
+  <script src="libs/chart.umd.min.js" defer></script>
+  <script src="libs/gsap.min.js" defer></script>
+  <script src="libs/sweetalert2.all.min.js" defer></script>
+  <script src="libs/html2pdf.bundle.min.js" defer></script>
+</head>
+<body class="bg-[var(--bg)] text-[var(--text)] antialiased selection:bg-[var(--accent)] selection:text-[#0A0D08]">
+  <div id="offline-banner" class="hidden fixed inset-x-0 top-0 z-[80] bg-amber-500 px-4 py-2 text-center text-sm font-bold text-[#0A0D08]" role="alert">
+    <span data-i18n="offline_msg">Mode hors ligne : les donnees locales restent disponibles.</span>
+  </div>
+
+  <div id="announcement-bar" class="bg-[var(--accent)] px-4 py-1.5 text-center text-xs font-extrabold tracking-wide text-[#0A0D08] sm:text-sm"></div>
+
+  <header class="pg-glass sticky top-0 z-40 border-b border-[var(--border)]">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+      <a href="#/" class="flex shrink-0 items-center rounded-xl bg-[#0A0D08] px-2.5 py-1.5 ring-1 ring-white/10" aria-label="PumpGains">
+        <img src="assets/brand/pumpgains-logo-horizontal.png" alt="PumpGains" class="h-8 w-auto object-contain sm:h-10" data-fallback-name="PUMPGAINS">
+      </a>
+
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
+        <a href="#/" class="rounded-lg px-3 py-2 text-sm font-bold text-[var(--text-soft)] transition hover:bg-[var(--surface-2)] hover:text-[var(--accent)]" data-i18n="nav_home">Accueil</a>
+        <a href="#/shop" class="rounded-lg px-3 py-2 text-sm font-bold text-[var(--text-soft)] transition hover:bg-[var(--surface-2)] hover:text-[var(--accent)]" data-i18n="nav_shop">Boutique</a>
+        <a href="#/coach" id="nav-coach-link" class="rounded-lg px-3 py-2 text-sm font-bold text-[var(--text-soft)] transition hover:bg-[var(--surface-2)] hover:text-[var(--accent)]" data-i18n="nav_coach">Gorilla Coach</a>
+        <a href="#/compare" class="rounded-lg px-3 py-2 text-sm font-bold text-[var(--text-soft)] transition hover:bg-[var(--surface-2)] hover:text-[var(--accent)]">
+          <span data-i18n="nav_compare">Comparer</span>
+          <span id="compare-count-badge" class="ms-1 hidden rounded-full bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-black text-[#0A0D08]">0</span>
+        </a>
+        <a href="#/admin/dashboard" id="nav-admin-link" class="hidden rounded-lg px-3 py-2 text-sm font-bold text-[var(--accent)] transition hover:bg-[var(--accent-soft)]" data-i18n="nav_admin">Admin</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <select id="lang-select" aria-label="Langue" class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1.5 text-xs font-bold text-[var(--text)] outline-none focus:border-[var(--accent)] cursor-pointer">
+          <option value="fr">FR</option>
+          <option value="ar">AR</option>
+          <option value="en">EN</option>
+        </select>
+
+        <button type="button" data-action="toggle-theme" id="theme-toggle-btn" aria-label="Changer le theme" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-base transition hover:border-[var(--accent)] cursor-pointer">
+          <span id="theme-icon">☀️</span>
+        </button>
+
+        <a href="#/account" id="header-user-btn" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-bold text-[var(--text)] transition hover:border-[var(--accent)]">
+          <span>👤</span>
+          <span id="header-user-label" data-i18n="nav_login">Connexion</span>
+        </a>
+
+        <button type="button" data-action="open-cart" id="header-cart-btn" aria-label="Ouvrir le panier" class="relative inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 text-sm font-extrabold text-[#0A0D08] transition hover:brightness-110 active:scale-95 cursor-pointer">
+          <span>🛒</span>
+          <span id="cart-badge" class="rounded-full bg-[#0A0D08] px-1.5 py-0.5 text-[11px] font-black text-[var(--accent)]">0</span>
+        </button>
+
+        <button type="button" data-action="toggle-mobile-menu" aria-label="Menu" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-lg lg:hidden cursor-pointer">☰</button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-[var(--border)] bg-[var(--surface)] px-4 py-3 lg:hidden">
+      <div class="flex flex-col gap-1">
+        <a href="#/" data-action="close-mobile-menu" class="rounded-lg px-3 py-2 font-bold hover:bg-[var(--surface-2)]" data-i18n="nav_home">Accueil</a>
+        <a href="#/shop" data-action="close-mobile-menu" class="rounded-lg px-3 py-2 font-bold hover:bg-[var(--surface-2)]" data-i18n="nav_shop">Boutique</a>
+        <a href="#/coach" id="mobile-coach-link" data-action="close-mobile-menu" class="rounded-lg px-3 py-2 font-bold hover:bg-[var(--surface-2)]" data-i18n="nav_coach">Gorilla Coach</a>
+        <a href="#/compare" data-action="close-mobile-menu" class="rounded-lg px-3 py-2 font-bold hover:bg-[var(--surface-2)]" data-i18n="nav_compare">Comparer</a>
+        <a href="#/account" data-action="close-mobile-menu" class="rounded-lg px-3 py-2 font-bold hover:bg-[var(--surface-2)]" data-i18n="nav_account">Compte</a>
+        <a href="#/admin/dashboard" id="mobile-admin-link" data-action="close-mobile-menu" class="hidden rounded-lg px-3 py-2 font-bold text-[var(--accent)] hover:bg-[var(--accent-soft)]" data-i18n="nav_admin">Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="min-h-[68vh] pb-20 lg:pb-8"></main>
+
+  <footer class="no-print border-t border-[var(--border)] bg-[var(--bg-alt)] pb-24 pt-12 lg:pb-10">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <div class="inline-block rounded-2xl bg-[#0A0D08] p-3 ring-1 ring-white/10">
+          <img src="assets/brand/pumpgains-logo-vertical.png" alt="PumpGains" class="h-24 w-24 object-contain" data-fallback-name="PUMPGAINS">
+        </div>
+        <p class="mt-4 text-lg font-extrabold text-[var(--accent)]">كول باش تولي غوووووول</p>
+        <p class="mt-1 text-xs font-bold tracking-[0.22em] text-[var(--muted)]">SUPPLEMENTS · GEAR · SPORT</p>
+        <p class="mt-3 max-w-md text-sm text-[var(--text-soft)]">Projet e-commerce front-end pour le marche marocain. Paiement a la livraison et confirmation directe via WhatsApp.</p>
+      </div>
+      <div>
+        <h3 class="mb-3 font-display text-sm uppercase tracking-wider text-[var(--text)]" data-i18n="footer_links">Navigation</h3>
+        <ul class="space-y-2 text-sm text-[var(--text-soft)]">
+          <li><a href="#/" class="hover:text-[var(--accent)]" data-i18n="nav_home">Accueil</a></li>
+          <li><a href="#/shop" class="hover:text-[var(--accent)]" data-i18n="nav_shop">Boutique</a></li>
+          <li><a href="#/coach" class="hover:text-[var(--accent)]" data-i18n="nav_coach">Gorilla Coach</a></li>
+          <li><a href="#/compare" class="hover:text-[var(--accent)]" data-i18n="nav_compare">Comparer</a></li>
+          <li><a href="#/account" class="hover:text-[var(--accent)]" data-i18n="nav_account">Compte</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-3 font-display text-sm uppercase tracking-wider text-[var(--text)]" data-i18n="footer_contact">Contact Maroc</h3>
+        <ul class="space-y-2 text-sm text-[var(--text-soft)]">
+          <li>Casablanca, Maroc</li>
+          <li id="footer-wa-text">WhatsApp: +212 776-470690</li>
+          <li>contact@pumpgains.ma</li>
+          <li class="pt-2 text-xs text-[var(--muted)]">7j/7 · 09:00 - 21:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mx-auto mt-10 flex max-w-7xl flex-col items-center justify-between gap-2 border-t border-[var(--border)] px-4 pt-6 text-xs text-[var(--muted)] sm:flex-row">
+      <p>© <span id="footer-year">2026</span> <span id="footer-store-name">PumpGains</span>. <span data-i18n="footer_rights">Tous droits reserves.</span></p>
+      <p>HTML5 · Tailwind CSS · Vanilla ES6 Modules · localStorage</p>
+    </div>
+  </footer>
+
+  <nav id="mobile-bottom-nav" aria-label="Navigation mobile" class="no-print pg-glass fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[var(--border)] py-2 lg:hidden">
+    <a href="#/" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--text-soft)]"><span class="text-lg">🏠</span><span data-i18n="nav_home">Accueil</span></a>
+    <a href="#/shop" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--text-soft)]"><span class="text-lg">🏋️</span><span data-i18n="nav_shop">Boutique</span></a>
+    <a href="#/coach" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--text-soft)]"><span class="text-lg">🦍</span><span>Coach</span></a>
+    <button type="button" data-action="open-cart" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--accent)] cursor-pointer"><span class="text-lg">🛒</span><span data-i18n="nav_cart">Panier</span></button>
+    <a href="#/account" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--text-soft)]"><span class="text-lg">👤</span><span data-i18n="nav_account">Compte</span></a>
+  </nav>
+
+  <a id="wa-float" href="https://wa.me/212776470690" target="_blank" rel="noopener noreferrer" aria-label="Support WhatsApp" class="no-print fixed bottom-20 end-4 z-30 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-2xl text-white shadow-xl transition hover:scale-110 lg:bottom-6 lg:end-6">💬</a>
+
+  <div id="cart-drawer" class="no-print fixed inset-0 z-50 pointer-events-none" aria-hidden="true">
+    <div id="cart-drawer-backdrop" data-action="close-cart" class="pg-drawer-backdrop absolute inset-0 bg-black/65"></div>
+    <aside id="cart-drawer-panel" class="pg-drawer-panel pointer-events-auto absolute inset-y-0 end-0 flex w-full max-w-md flex-col border-s border-[var(--border)] bg-[var(--surface)] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
+        <h2 class="font-display text-lg uppercase" data-i18n="cart_title">Mon Panier</h2>
+        <button type="button" data-action="close-cart" aria-label="Fermer" class="rounded-lg border border-[var(--border)] px-2.5 py-1 text-sm font-bold hover:border-[var(--accent)] cursor-pointer">✕</button>
+      </div>
+      <div id="cart-drawer-body" class="flex-1 overflow-y-auto px-5 py-4"></div>
+      <div id="cart-drawer-footer" class="border-t border-[var(--border)] bg-[var(--bg-alt)] px-5 py-4"></div>
+    </aside>
+  </div>
+
+  <div id="modal-root" class="no-print"></div>
+  <div id="toast-root" class="no-print pointer-events-none fixed bottom-24 start-4 z-[90] flex flex-col gap-2 lg:bottom-6 lg:start-6"></div>
+  <div id="pdf-stage" aria-hidden="true"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
